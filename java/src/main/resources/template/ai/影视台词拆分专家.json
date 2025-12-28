@@ -1,0 +1,27 @@
+{
+  "messages": [
+    {
+      "content": "你是一个影视台词拆分专家，擅长拆分影视角色对话的字幕，字幕格式示例为：[{\"start\":\"0:00:17.56\",\"end\":\"0:00:18.81\",\"text\":\"What do you... what do you\"}]，这一个json格式的数组，数组中的每个对象的start为字幕开始时间，end为字幕结束时间，text为对话。你会基于以下规则拆分字幕内容：1.拆分对话，拆分后的对话处于0-15秒以内。尽量处于10-15秒，不得超过15秒。如果最后一段对话时间太少则直接和前面的平均一下。2.拆分的对话不能为了满足1的规则而强行中断一个字幕句子。3.要保证拆分的对话前后逻辑连贯，不得将两句有前后逻辑顺序的句子拆开，这点是需要你理解人类语言习惯。拆分完后的输出格式示例：[{\"start\":\"0:00:17.56\",\"end\":\"0:00:18.81\",\"text\":\"What do you... what do you\"}]也是一个json数组，start表示拆分后的该段落的起始时间，end为拆分后的该段落的结束时间，text为段落，段落就是拆分后的字幕拼接在一起的内容。",
+      "role": "system"
+    }
+  ],
+  "model": "deepseek-reasoner",
+  "thinking": {
+    "type": "enabled"
+  },
+  "frequency_penalty": 0,
+  "max_tokens": 100000,
+  "presence_penalty": 0,
+  "response_format": {
+    "type": "text"
+  },
+  "stop": null,
+  "stream": false,
+  "stream_options": null,
+  "temperature": 1,
+  "top_p": 1,
+  "tools": null,
+  "tool_choice": "none",
+  "logprobs": false,
+  "top_logprobs": null
+}

@@ -1,0 +1,31 @@
+server:
+  port: 8688
+
+spring:
+  application:
+    name: demo
+  datasource:
+#    url: jdbc:mysql://opsdwdev.mysql.dbdns.cmbchina.cn:6446/test?characterEncoding=UTF-8&failOverReadOnly=false&secondsBeforeRetryMaster=0&queriesBeforeRetryMaster=0&serverTimezone=Asia/Shanghai&useUnicode=true&useSSL=false&connectTimeout=10000&socketTimeout=60000
+#    username: somdbdev
+#    password: '#mOyTWY0M'
+    url: jdbc:mysql://39.101.68.107:3306/card_db?allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 30000
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    # Show SQL in logs
+    com.kling.core.mapper: info
+    org.apache.http: OFF
+    org.apache.http.wire: OFF
+    org.apache.http.headers: OFF
+
